@@ -84,11 +84,19 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          command_timeout: 30m
           script: |
             cd ${{ secrets.VPS_APP_DIR }}
+            grep -q '^IMAGE_NAME=ghcr.io/' .env || { echo 'IMAGE_NAME missing in .env'; exit 1; }
+            grep -q '^POSTGRES_PASSWORD=.' .env || { echo 'POSTGRES_PASSWORD missing in .env'; exit 1; }
             echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
             docker compose -f compose.prod.yaml pull
-            docker compose -f compose.prod.yaml run --rm api alembic upgrade head
+            docker compose -f compose.prod.yaml run --rm -T api alembic upgrade head
             docker compose -f compose.prod.yaml up -d --remove-orphans
-            sleep 3 && curl -fsS "https://${{ secrets.APP_DOMAIN }}/health"
+            ok=0
+            for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
+              curl --connect-timeout 10 --max-time 20 -fsS "https://${{ secrets.APP_DOMAIN }}/health" && ok=1 && break
+              sleep 5
+            done
+            test "$ok" = 1
             docker image prune -af

@@ -21,7 +21,7 @@ DEBUG=false
 
 `IMAGE_NAME` — нижний регистр, тот же адрес, куда Actions пушит образ: `ghcr.io/<owner>/<repo>`. `MINI_APP_URL` должен начинаться с `https://`, иначе бот пришлёт ссылку текстом и не поставит кнопку WebApp. `APP_DOMAIN` — только хост, без схемы. DNS этого хоста смотрит на VPS, порты 80 и 443 открыты. `BOT_TOKEN` пустым не оставлять: процесс бота сразу выходит, а `restart: unless-stopped` поднимает его снова.
 
-Пароль в `DATABASE_URL` совпадает с `POSTGRES_PASSWORD`. Пользователь в URL совпадает с `POSTGRES_USER`.
+Пароль в `DATABASE_URL` совпадает с `POSTGRES_PASSWORD`. Пользователь в URL совпадает с `POSTGRES_USER`. Без строки `POSTGRES_PASSWORD` контейнер Postgres сразу выходит, `depends_on: service_healthy` ждёт его до таймаута SSH, и job падает через 10 минут без текста ошибки.
 
 ## GitHub Secrets
 
