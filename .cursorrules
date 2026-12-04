@@ -1,0 +1,15 @@
+# Правила проекта Pushup 100
+
+## Стек и инструменты
+- Python 3.12+, пакетный менеджер строго `uv` (никакого Poetry/pip).
+- Backend: FastAPI, Pydantic v2, SQLAlchemy 2.0 (async + asyncpg), Alembic, PostgreSQL.
+- Bot & Push: aiogram 3 (polling), APScheduler.
+- Frontend: чистый HTML/CSS/Vanilla JS (без React/Vite/npm), отдаётся из `app/static/`.
+- Качество: ruff (lint + format), pytest + pytest-asyncio.
+
+## Жёсткие ограничения
+- Работай строго в рамках текущего шага. Не забегай вперёд и не добавляй непрошенные фичи.
+- Бизнес-логика Decision Engine (app/domain/) не должна импортировать FastAPI, SQLAlchemy или aiogram — это чистый тестируемый Python.
+- Точный референс UI, аудиосигналов таймера, текстов упражнений и правил тренировок лежит в `docs/reference_prototype.html`. Не упрощай и не удаляй их.
+- Никаких секретов, токенов и паролей в коде — только через `pydantic-settings` и `.env`.
+- После каждого шага пиши и запускай тесты/линтер, показывай фактический результат.
