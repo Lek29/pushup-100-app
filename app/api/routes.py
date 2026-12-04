@@ -23,12 +23,15 @@ from app.domain.engine import (
     InjuryFlags,
     SessionResult,
     Workout,
+    active_zones,
     apply_morning_checkin,
     build_workout,
     complete_session,
+    extra_zones,
     morning_due,
 )
 from app.domain.engine import AthleteProfile as DomainProfile
+from app.domain.exercises import EXERCISES
 from app.domain.onboarding import OnboardingAnswers, calibrate
 
 router = APIRouter()
@@ -209,6 +212,22 @@ def _checkin_out(row: MorningCheckin) -> dict:
     }
 
 
+def _guides() -> dict:
+    return {
+        key: {
+            "short": item.short,
+            "purpose": item.purpose,
+            "startPos": item.start_pos,
+            "tech": list(item.phases),
+            "focus": item.sensations,
+            "mistakes": item.mistakes,
+            "control": item.control,
+            "alt": item.alternatives,
+        }
+        for key, item in EXERCISES.items()
+    }
+
+
 def _workout_body(state: AthleteState, workout: Workout) -> dict:
     return {
         "mode": state.mode,
@@ -218,6 +237,9 @@ def _workout_body(state: AthleteState, workout: Workout) -> dict:
         "morning_checkin_due_at": state.morning_checkin_due_at,
         "morning_checkin_pending": state.morning_checkin_due_at is not None,
         "est_minutes": workout.est_minutes,
+        "zones": [{"key": zone.key, "label": zone.label} for zone in active_zones(state)],
+        "extra_zones": [{"key": zone.key, "label": zone.label} for zone in extra_zones(state)],
+        "guides": _guides(),
         "workout": asdict(workout),
     }
 

@@ -1,3 +1,829 @@
-body {
-  font-family: sans-serif;
+    :root {
+      --bg: #121212;
+      --card: #1C1C1E;
+      --card-2: #262629;
+      --card-3: #2F2F33;
+      --text: #FFFFFF;
+      --muted: #8E8E93;
+      --accent: #FF8A00;
+      --accent-dark: #E65100;
+      --green: #34C759;
+      --yellow: #FFD60A;
+      --red: #FF453A;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      height: 100%;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Верхняя панель */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.85);
+      transition: background 0.15s, transform 0.12s;
+    }
+
+    .icon-btn:active {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(0.92);
+    }
+
+    .topbar-center {
+      text-align: center;
+      flex: 1;
+      padding: 0 8px;
+    }
+
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .topbar-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 138, 0, 0.14);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Утренний баннер чек-ина */
+    .morning-banner {
+      margin: 0 16px 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #231F18;
+      border: 1px solid rgba(255, 138, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .morning-text {
+      font-size: 12px;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .morning-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-pill {
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--card-2);
+      color: #fff;
+      transition: transform 0.1s;
+    }
+
+    .mini-pill:active {
+      transform: scale(0.95);
+    }
+
+    .mini-pill.warn {
+      background: rgba(255, 69, 58, 0.2);
+      color: #FF8A80;
+    }
+
+    /* Основная карточка тренировки */
+    .main-card {
+      flex: 1;
+      background: var(--card);
+      border-radius: 28px 28px 0 0;
+      margin-top: 24px;
+      padding: 42px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Белая круглая иконка сверху карточки */
+    .hero-badge {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #121212;
+      border: 3px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Строка подходов */
+    .sets-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      min-height: 34px;
+    }
+
+    .set-num {
+      font-size: 19px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      transition: all 0.2s ease;
+    }
+
+    .set-num.active {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .set-num.done {
+      color: rgba(255, 255, 255, 0.32);
+    }
+
+    .volume-line {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .volume-line span {
+      color: #FFFFFF;
+    }
+
+    /* Статус (РАБОТА / ОТДЫХ / РАЗМИНКА / ПРОФИЛАКТИКА) */
+    .status-label {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .status-label.rest {
+      color: #64D2FF;
+    }
+
+    /* Центральная зона с кругом и кнопками -/+ */
+    .orb-zone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .flank-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.78);
+      transition: background 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+
+    .flank-btn:active {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(0.92);
+    }
+
+    .flank-btn.small-text {
+      width: 54px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .orb-wrap {
+      position: relative;
+      width: 214px;
+      height: 214px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-ring {
+      position: absolute;
+      inset: 0;
+      width: 214px;
+      height: 214px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .progress-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 6;
+    }
+
+    .progress-ring-fg {
+      fill: none;
+      stroke: #64D2FF;
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear;
+    }
+
+    .orb-btn {
+      width: 192px;
+      height: 192px;
+      border-radius: 50%;
+      background: linear-gradient(155deg, #FF9F0A 0%, #FF6B00 58%, #E64A00 100%);
+      box-shadow: 0 14px 36px rgba(255, 115, 0, 0.38), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .orb-btn:active {
+      transform: scale(0.95);
+    }
+
+    .orb-btn.rest-mode {
+      background: linear-gradient(155deg, #2A2A2E 0%, #1F1F22 100%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 4px rgba(255, 255, 255, 0.08);
+    }
+
+    .orb-value {
+      font-size: 62px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .orb-value.timer-text {
+      font-size: 46px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .orb-sub {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 8px;
+      opacity: 0.94;
+    }
+
+    .secondary-action {
+      margin-top: 2px;
+      margin-bottom: 10px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .secondary-action:active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    /* Интерактивный блок упражнения под оранжевой кнопкой */
+    .exercise-card {
+      width: 100%;
+      margin-top: auto;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.12s, border-color 0.15s;
+    }
+
+    .exercise-card:active {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 138, 0, 0.35);
+      transform: scale(0.985);
+    }
+
+    .exercise-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .exercise-title {
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .exercise-short {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0;
+      max-width: 320px;
+    }
+
+    .exercise-cta {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Список этапов в шторке плана */
+    .plan-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--card-2);
+      margin-bottom: 8px;
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+    }
+
+    .plan-item.active {
+      border-color: var(--accent);
+      background: rgba(255, 138, 0, 0.12);
+    }
+
+    .plan-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .plan-item-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Модальные окна и шторки */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 85dvh;
+      background: var(--card);
+      border-radius: 26px 26px 0 0;
+      border-top: 1px solid var(--border);
+      padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .guide-block {
+      background: var(--card-2);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+
+    .guide-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .guide-label.red { color: var(--red); }
+    .guide-label.green { color: var(--green); }
+
+    .guide-text {
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .guide-list li + li {
+      margin-top: 4px;
+    }
+
+    /* Экран после тренировки и итога */
+    .page-pad {
+      padding: 20px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .effort-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .effort-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 12px;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .effort-card.selected {
+      background: rgba(255, 138, 0, 0.14);
+      border-color: var(--accent);
+    }
+
+    .effort-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .effort-desc {
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .pain-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .zone-row + .zone-row {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .zone-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .pain-pill {
+      padding: 9px 4px;
+      border-radius: 10px;
+      background: var(--card-2);
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      transition: all 0.12s;
+    }
+
+    .pain-pill.sel-0 { background: rgba(52, 199, 89, 0.22); color: #63E686; box-shadow: inset 0 0 0 1.5px var(--green); }
+    .pain-pill.sel-1 { background: rgba(255, 214, 10, 0.18); color: #FFE159; box-shadow: inset 0 0 0 1.5px var(--yellow); }
+    .pain-pill.sel-2 { background: rgba(255, 138, 0, 0.24); color: #FF9F38; box-shadow: inset 0 0 0 1.5px var(--accent); }
+    .pain-pill.sel-4 { background: rgba(255, 69, 58, 0.24); color: #FF7870; box-shadow: inset 0 0 0 1.5px var(--red); }
+
+    .text-link-btn {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .text-link-btn:active { color: #FFFFFF; }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .toggle-chip {
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .toggle-chip.active {
+      background: rgba(255, 138, 0, 0.16);
+      border-color: var(--accent);
+      color: #FFB057;
+    }
+
+    .primary-cta {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FF9500 0%, #E65100 100%);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 26px rgba(255, 138, 0, 0.28);
+      transition: transform 0.12s;
+    }
+
+    .primary-cta:active { transform: scale(0.98); }
+
+    .secondary-cta {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--card-2);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* Настройки */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--card-2);
+      margin-bottom: 8px;
+    }
+
+    .switch {
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      background: #3A3A3C;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .switch.on { background: var(--accent); }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.2s;
+    }
+
+    .switch.on::after { transform: translateX(18px); }
+
+    .day-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .day-btn {
+      padding: 10px 4px;
+      border-radius: 10px;
+      background: var(--card-2);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .day-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: #2C2C2E;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.text-input {
+  width: 100%;
+  margin: 8px 0 14px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+  user-select: text;
+}
+
+.gate-error {
+  min-height: 20px;
+  margin: 0 0 12px;
+  color: var(--red);
+  font-size: 13px;
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
 }

@@ -243,6 +243,9 @@ async def test_unlock_onboarding_complete_and_checkin(api):
     assert body["medical_pause"] is False
     assert body["morning_checkin_pending"] is False
     assert body["workout"]["type"] == "DAY_A"
+    assert body["guides"]["classic_pushups"]["purpose"]
+    assert body["zones"] == []
+    assert body["extra_zones"]
     assert body["est_minutes"] >= 5
     assert any(step["is_main"] for step in body["workout"]["steps"])
     sets = next(step["sets"] for step in body["workout"]["steps"] if step["is_main"])
