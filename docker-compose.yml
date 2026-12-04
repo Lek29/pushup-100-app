@@ -6,7 +6,8 @@ services:
       POSTGRES_PASSWORD: pushup
       POSTGRES_DB: pushup
     ports:
-      - "5432:5432"
+      # Host 5432 is often a native Postgres. Docker stays on 5433.
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pushup -d pushup"]
       interval: 5s

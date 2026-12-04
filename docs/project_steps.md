@@ -73,23 +73,23 @@ tests/
 
 ## Шаг 3. База данных (PostgreSQL + SQLAlchemy 2.0 + Alembic)
 
-- [ ] Асинхронные модели SQLAlchemy 2.0 в `app/db/models.py`
-- [ ] Слой репозиториев
-- [ ] Первая миграция Alembic
-- [ ] `alembic/env.py` на asyncpg и `app.config.settings`
+- [x] Асинхронные модели SQLAlchemy 2.0 в `app/db/models.py`
+- [x] Слой репозиториев
+- [x] Первая миграция Alembic
+- [x] `alembic/env.py` на asyncpg и `app.config.settings`
 
 ### Таблицы
 
-- [ ] `users`: `id`, `telegram_id` (BigInteger, unique, index), `username`, `first_name`, `is_authorized` (bool, default False), `timezone` (str, default `"Asia/Irkutsk"` или `"Europe/Moscow"`), `notifications_enabled` (bool, default True), `created_at`
-- [ ] `athlete_profiles`: `user_id` (FK unique), `profile_data` (JSONB), `state_data` (JSONB), `next_workout_at` (DateTime TZ), `last_notified_workout_at` (DateTime TZ, nullable), `morning_checkin_due_at` (DateTime TZ, nullable), `morning_checkin_notified_at` (DateTime TZ, nullable), `updated_at`
-- [ ] `workout_sessions`: `id`, `user_id` (FK), `completed_at`, `mode`, `microcycle_day`, `planned_sets` (JSONB), `actual_sets` (JSONB), `difficulty_level`, `pain_score`, `pain_increased`, `pain_joints` (JSONB), `concurrent_flags` (JSONB), `engine_decisions` (JSONB)
-- [ ] `morning_checkins`: `id`, `user_id` (FK), `session_id` (FK nullable), `created_at`, `pain_score`, `stiffness_worse`, `affected_joints` (JSONB)
-- [ ] Тесты репозитория
+- [x] `users`: `id`, `telegram_id` (BigInteger, unique, index), `username`, `first_name`, `is_authorized` (bool, default False), `timezone` (str, default `"Asia/Irkutsk"` или `"Europe/Moscow"`), `notifications_enabled` (bool, default True), `created_at`
+- [x] `athlete_profiles`: `user_id` (FK unique), `profile_data` (JSONB), `state_data` (JSONB), `next_workout_at` (DateTime TZ), `last_notified_workout_at` (DateTime TZ, nullable), `morning_checkin_due_at` (DateTime TZ, nullable), `morning_checkin_notified_at` (DateTime TZ, nullable), `updated_at`
+- [x] `workout_sessions`: `id`, `user_id` (FK), `completed_at`, `mode`, `microcycle_day`, `planned_sets` (JSONB), `actual_sets` (JSONB), `difficulty_level`, `pain_score`, `pain_increased`, `pain_joints` (JSONB), `concurrent_flags` (JSONB), `engine_decisions` (JSONB)
+- [x] `morning_checkins`: `id`, `user_id` (FK), `session_id` (FK nullable), `created_at`, `pain_score`, `stiffness_worse`, `affected_joints` (JSONB)
+- [x] Тесты репозитория
 
 ### Проверка
 
-- [ ] `uv run alembic upgrade head` чисто накатывается на пустую БД
-- [ ] Интеграционные тесты проходят
+- [x] `uv run alembic upgrade head` чисто накатывается на пустую БД
+- [x] Интеграционные тесты проходят
 
 ---
 
