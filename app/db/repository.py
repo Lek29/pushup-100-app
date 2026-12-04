@@ -29,6 +29,37 @@ async def user_by_telegram_id(session: AsyncSession, telegram_id: int) -> User |
     return await session.scalar(select(User).where(User.telegram_id == telegram_id))
 
 
+async def profile_by_user_id(session: AsyncSession, user_id: int) -> AthleteProfile | None:
+    return await session.get(AthleteProfile, user_id)
+
+
+async def sessions_for_user(session: AsyncSession, user_id: int) -> list[WorkoutSession]:
+    rows = await session.scalars(
+        select(WorkoutSession)
+        .where(WorkoutSession.user_id == user_id)
+        .order_by(WorkoutSession.id.desc())
+    )
+    return list(rows)
+
+
+async def latest_workout_session(session: AsyncSession, user_id: int) -> WorkoutSession | None:
+    return await session.scalar(
+        select(WorkoutSession)
+        .where(WorkoutSession.user_id == user_id)
+        .order_by(WorkoutSession.id.desc())
+        .limit(1)
+    )
+
+
+async def checkins_for_user(session: AsyncSession, user_id: int) -> list[MorningCheckin]:
+    rows = await session.scalars(
+        select(MorningCheckin)
+        .where(MorningCheckin.user_id == user_id)
+        .order_by(MorningCheckin.id.desc())
+    )
+    return list(rows)
+
+
 async def save_profile(
     session: AsyncSession,
     user_id: int,

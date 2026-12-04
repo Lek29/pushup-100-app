@@ -18,7 +18,9 @@ services:
     build: .
     ports:
       - "8000:8000"
+    env_file: .env
     environment:
+      # Overrides .env so the container talks to the compose Postgres, not the host port.
       DATABASE_URL: postgresql+asyncpg://pushup:pushup@postgres:5432/pushup
     depends_on:
       postgres:
