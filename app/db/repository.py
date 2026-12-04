@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import AthleteProfile, MorningCheckin, User, WorkoutSession
@@ -49,6 +49,48 @@ async def latest_workout_session(session: AsyncSession, user_id: int) -> Workout
         .order_by(WorkoutSession.id.desc())
         .limit(1)
     )
+
+
+def _push_due(cursor, due, now: datetime):
+    return (
+        User.is_authorized.is_(True),
+        User.notifications_enabled.is_(True),
+        due.is_not(None),
+        due <= now,
+        or_(cursor.is_(None), cursor < due),
+    )
+
+
+async def due_workouts(session: AsyncSession, now: datetime) -> list[tuple[User, AthleteProfile]]:
+    rows = await session.execute(
+        select(User, AthleteProfile)
+        .join(AthleteProfile, AthleteProfile.user_id == User.id)
+        .where(
+            *_push_due(
+                AthleteProfile.last_notified_workout_at,
+                AthleteProfile.next_workout_at,
+                now,
+            )
+        )
+        .order_by(User.telegram_id)
+    )
+    return list(rows.all())
+
+
+async def due_mornings(session: AsyncSession, now: datetime) -> list[tuple[User, AthleteProfile]]:
+    rows = await session.execute(
+        select(User, AthleteProfile)
+        .join(AthleteProfile, AthleteProfile.user_id == User.id)
+        .where(
+            *_push_due(
+                AthleteProfile.morning_checkin_notified_at,
+                AthleteProfile.morning_checkin_due_at,
+                now,
+            )
+        )
+        .order_by(User.telegram_id)
+    )
+    return list(rows.all())
 
 
 async def checkins_for_user(session: AsyncSession, user_id: int) -> list[MorningCheckin]:

@@ -7,6 +7,7 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://pushup:pushup@127.0.0.1:5433/pushup"
     bot_token: str = ""
+    mini_app_url: str = "http://localhost:8000"
     app_access_password: str = ""
     debug: bool = False
     debug_dev_telegram_id: int | None = None

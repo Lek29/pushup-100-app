@@ -16,6 +16,7 @@ services:
 
   api:
     build: .
+    image: pushup-100
     ports:
       - "8000:8000"
     env_file: .env
@@ -23,5 +24,17 @@ services:
       # Overrides .env so the container talks to the compose Postgres, not the host port.
       DATABASE_URL: postgresql+asyncpg://pushup:pushup@postgres:5432/pushup
     depends_on:
+      postgres:
+        condition: service_healthy
+
+  bot:
+    image: pushup-100
+    command: ["python", "-m", "app.bot.runner"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://pushup:pushup@postgres:5432/pushup
+    depends_on:
+      api:
+        condition: service_started
       postgres:
         condition: service_healthy
